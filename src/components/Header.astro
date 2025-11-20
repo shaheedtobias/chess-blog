@@ -1,0 +1,75 @@
+---
+
+---
+
+<header>
+  <nav class="nav">
+    <div class="nav-left">
+      <img src="/assets/logo.png" alt="Chess Informant Logo" class="logo" />
+      <span class="site-title">Chess Informant</span>
+    </div>
+
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/blog">Articles</a>
+      <a href="/about">About</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(13, 13, 15, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ci-border);
+    padding: var(--space-md) 0;
+  }
+
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .logo {
+    height: 40px;
+    width: auto;
+  }
+
+  .site-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.35rem;
+    background: var(--ci-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .nav-links a {
+    color: var(--ci-text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .nav-links a:hover {
+    color: var(--ci-accent);
+  }
+</style>

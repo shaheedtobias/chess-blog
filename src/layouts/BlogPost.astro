@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import Header from '../components/Header.astro';
+
+type Props = CollectionEntry<'blog'>['data'];
+
+const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .hero-image img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+
+  article {
+    background: var(--ci-bg-soft);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--ci-border);
+    padding-bottom: var(--space-xl);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .prose {
+    max-width: 720px;
+    margin: auto;
+    padding: var(--space-lg);
+    color: var(--ci-text-soft);
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  /* Title section */
+  .title {
+    padding: var(--space-xl) 0 var(--space-lg) 0;
+    text-align: center;
+  }
+
+  .title h1 {
+    margin: 0 0 var(--space-sm) 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    background: var(--ci-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .date {
+    margin-bottom: var(--space-sm);
+    font-size: 0.9rem;
+    color: var(--ci-text-muted);
+  }
+
+  .last-updated-on {
+    font-style: italic;
+    color: var(--ci-text-muted);
+  }
+
+  /* Horizontal rule under title */
+  hr {
+    border: none;
+    height: 2px;
+    width: 70px;
+    margin: var(--space-md) auto;
+    background: var(--ci-gradient);
+    border-radius: 10px;
+  }
+
+  /* Markdown content overrides */
+  article p {
+    margin-bottom: var(--space-lg);
+  }
+
+  article h2, article h3 {
+    margin-top: var(--space-xl);
+    color: var(--ci-text);
+  }
+
+  article img {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+  }
+
+  pre {
+    background: #111114;
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    overflow-x: auto;
+    color: var(--ci-accent);
+    border: 1px solid var(--ci-border);
+  }
+</style>
+
+	</head>
+
+	<body>
+		<Header />
+		<main>
+			<article>
+				<div class="hero-image">
+					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
+				</div>
+				<div class="prose">
+					<div class="title">
+						<div class="date">
+							<FormattedDate date={pubDate} />
+							{
+								updatedDate && (
+									<div class="last-updated-on">
+										Last updated on <FormattedDate date={updatedDate} />
+									</div>
+								)
+							}
+						</div>
+						<h1>{title}</h1>
+						<hr />
+					</div>
+					<slot />
+				</div>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,168 @@
+/* ------------------------------
+   Chess Informant – Global Theme
+   Modern, sleek, gradient-driven 2025 UI
+------------------------------ */
+
+/* Root Theme Variables */
+:root {
+  /* PRIMARY GRADIENT */
+  --ci-gradient: linear-gradient(135deg, #5B2EFF, #C226F4, #FF0F6D);
+
+  /* Core Brand Colors */
+  --ci-primary: #C226F4;        /* Magenta-violet tone */
+  --ci-accent: #FF3FAE;         /* Neon-pink accent */
+  --ci-purple: #5B2EFF;
+
+  /* Neutrals */
+  --ci-bg: #0D0D0F;             /* Deep black surface */
+  --ci-bg-soft: #1A1A1D;        /* Card surface */
+  --ci-border: #2A2A2E;
+
+  --ci-text: #F5F5F7;           /* Pure readable white */
+  --ci-text-soft: #CCCCD6;      /* Soft gray */
+  --ci-text-muted: #9D9DA8;
+
+  /* Typography */
+  --font-heading: "Inter Tight", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Radius scale */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* Spacing scale */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-hero: 72px;
+
+  /* Shadow */
+  --shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.25);
+  --shadow-glow: 0 0 25px rgba(255, 15, 109, 0.45);
+}
+
+/* --------------------------------
+   Base Reset + Typography
+-------------------------------- */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ci-bg);
+  color: var(--ci-text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  background: var(--ci-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+}
+
+h3 {
+  font-size: clamp(1.4rem, 2.5vw, 1.7rem);
+}
+
+p {
+  margin-bottom: var(--space-lg);
+  color: var(--ci-text-soft);
+}
+
+a {
+  color: var(--ci-accent);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+a:hover {
+  color: var(--ci-primary);
+  text-shadow: var(--shadow-glow);
+}
+
+/* --------------------------------
+   Layout Utility Classes
+-------------------------------- */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.card {
+  background: var(--ci-bg-soft);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ci-border);
+  box-shadow: var(--shadow-soft);
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ci-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Gradient button */
+.btn-gradient {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: white;
+  background: var(--ci-gradient);
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-gradient:hover {
+  filter: brightness(1.1);
+}
+
+/* Article images */
+img {
+  border-radius: var(--radius-md);
+  width: 100%;
+  height: auto;
+}
+
+/* Pull quote (for article template later) */
+.pull-quote {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg);
+  border-left: 5px solid #FF0F6D;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--ci-text);
+  background: rgba(255, 15, 109, 0.05);
+}
+
+/* Code blocks */
+pre {
+  background: #111114;
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  color: #FF3FAE;
+  border: 1px solid #2C2C32;
+}

@@ -1,0 +1,133 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getCollection } from "astro:content";
+
+// Load all blog posts
+const posts = await getCollection("blog");
+
+// Helper to extract slug from filename
+const getSlug = (id: string) => id.replace(".md", "");
+---
+
+<html lang="en">
+  <head>
+    <title>Chess Informant — Articles</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+  </head>
+
+  <body>
+    <Header />
+
+    <main>
+      <h1 class="page-title">Latest Articles</h1>
+
+      <section class="grid">
+        {posts.map((post) => (
+          <a class="card" href={`/blog/${getSlug(post.id)}/`}>
+
+            <div class="card-image">
+              {post.data.heroImage ? (
+                <img
+                  src={post.data.heroImage.src ?? post.data.heroImage}
+                  alt={post.data.title}
+                />
+              ) : (
+                <div class="placeholder"></div>
+              )}
+            </div>
+
+            <h3>{post.data.title}</h3>
+            <p class="date">{post.data.pubDate.toLocaleDateString()}</p>
+          </a>
+        ))}
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .page-title {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    background: var(--ci-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--space-xl);
+    text-align: center;
+    font-family: var(--font-heading);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-xl);
+  }
+
+  /* Card styling */
+  .card {
+    background: var(--ci-bg-soft);
+    border: 1px solid var(--ci-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-md);
+    text-decoration: none;
+    color: var(--ci-text);
+    transition: 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .card:hover {
+    border-color: var(--ci-primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Card image */
+  .card-image {
+    height: 160px;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-lg);
+    overflow: hidden;
+    background: var(--ci-bg-soft);
+    border: 1px solid var(--ci-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Fallback placeholder if no hero image exists */
+  .placeholder {
+    width: 100%;
+    height: 100%;
+    background: var(--ci-gradient);
+    opacity: 0.4;
+  }
+
+  .card h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    margin-bottom: var(--space-xs);
+    font-size: 1.25rem;
+  }
+
+  .card .date {
+    color: var(--ci-text-muted);
+    font-size: 0.85rem;
+  }
+</style>
